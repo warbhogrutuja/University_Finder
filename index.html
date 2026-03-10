@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Global University Explorer</title>
+
+<style>
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(135deg,#f5f7fa,#e4ecf7);
+margin:0;
+color:#1f2937;
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+color:white;
+padding:35px;
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+}
+
+header h1{
+margin:0;
+font-size:35px;
+}
+
+/* SEARCH BOX */
+
+.search-box{
+background:white;
+max-width:600px;
+margin:auto;
+padding:20px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.search-box input{
+width:70%;
+padding:12px;
+border:1px solid #d1d5db;
+border-radius:8px;
+font-size:16px;
+}
+
+.search-box button{
+padding:12px 20px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.search-box button:hover{
+background:#1d4ed8;
+}
+
+.search-box button:hover{
+background:#5563d6;
+}
+
+/* RESULT COUNT */
+
+.count{
+text-align:center;
+color:#1e3a8a;
+margin:20px;
+font-size:20px;
+font-weight:bold;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+padding:20px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:18px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+border-left:5px solid #2563eb;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card h3{
+margin:0;
+color:#444;
+font-size:18px;
+}
+
+/* BADGES */
+
+.badge{
+display:inline-block;
+padding:5px 12px;
+margin:6px 6px 0 0;
+font-size:12px;
+background:#eef2ff;
+color:#1e3a8a;
+border-radius:14px;
+}
+
+/* WEBSITE BUTTON */
+
+.website{
+display:inline-block;
+margin-top:12px;
+padding:8px 14px;
+background:#16a34a;
+color:white;
+text-decoration:none;
+border-radius:6px;
+font-size:14px;
+}
+
+.website:hover{
+background:#15803d;
+}
+.website:hover{
+background:#1e7e34;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 Global University Explorer</h1>
+<p>Search universities around the world</p>
+</header>
+
+<div class="search-box">
+
+<input type="text" id="country" list="countryList" placeholder="Enter Country Name">
+
+<button onclick="searchUniversity()">Search</button>
+
+<datalist id="countryList">
+
+<option value="India">
+<option value="United States">
+<option value="United Kingdom">
+<option value="Canada">
+<option value="Australia">
+<option value="Germany">
+<option value="France">
+<option value="Italy">
+<option value="Spain">
+<option value="Netherlands">
+<option value="Japan">
+<option value="China">
+<option value="South Korea">
+<option value="Brazil">
+<option value="Russia">
+<option value="Mexico">
+<option value="Singapore">
+<option value="Malaysia">
+<option value="South Africa">
+<option value="New Zealand">
+
+</datalist>
+<p style="text-align:center;color:#374151;font-size:14px;">
+Start typing a country name to see suggestions
+</p>
+
+</div>
+
+<div class="count" id="count"></div>
+
+<div class="grid" id="result"></div>
+
+<script>
+
+let allUniversities=[];
+
+fetch("https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json")
+.then(res=>res.json())
+.then(data=>{
+allUniversities=data;
+});
+
+function searchUniversity(){
+
+let country=document.getElementById("country").value.toLowerCase().trim();
+
+let filtered=allUniversities.filter(u=>u.country.toLowerCase()==country);
+
+let output="";
+
+if(filtered.length==0){
+
+document.getElementById("result").innerHTML=
+"<h3 style='color:#ef4444;text-align:center;'>No universities found</h3>";
+
+document.getElementById("count").innerHTML=
+"No universities found for '"+country+"'";
+
+return;
+
+}
+
+document.getElementById("count").innerHTML =
+"Showing " + filtered.length + " universities for '" + country + "'";
+
+filtered.forEach((u,i)=>{
+
+output+=`
+
+<div class="card">
+
+<h3>${i+1}. ${u.name}</h3>
+
+<div class="badge">Country: ${u.country}</div>
+
+<div class="badge">Domain: ${u.domains[0]}</div>
+
+<a href="${u.web_pages[0]}" target="_blank" class="website">
+🌐 Visit Website
+</a>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("result").innerHTML=output;
+
+}
+
+
+
+</script>
+
+</body>
+</html>
